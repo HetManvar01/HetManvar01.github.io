@@ -785,32 +785,24 @@ header.site-header {
    About Section (Story + 4-Quadrant Capability Grid)
    -------------------------------------------------------------------------- */
 .about-grid, .about-split-layout {
-  display: grid;
-  grid-template-columns: 1.12fr 0.98fr;
-  gap: 2.8rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
   margin-top: 1.8rem;
-}
-
-@media (max-width: 960px) {
-  .about-grid, .about-split-layout {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
-  }
 }
 
 .about-story {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 0;
+  gap: 1.1rem;
+  max-width: 950px;
 }
 
 .about-story p {
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   line-height: 1.8;
   color: var(--text-secondary);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0;
   text-align: left;
 }
 
@@ -820,10 +812,17 @@ header.site-header {
 
 .quadrant-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.25rem;
   align-items: stretch;
-  margin-top: 0;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .quadrant-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
 }
 
 @media (max-width: 580px) {
@@ -2197,7 +2196,7 @@ a.contact-card-item:hover .contact-card-value {
 /* Right Card 1: Python ML Snippet (Sleek Glassmorphic Floating Widget) */
 .floating-card-python {
   top: 14%;
-  right: -24px;
+  right: -80px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-glow);
   padding: 0.65rem 0.95rem;
@@ -2210,7 +2209,7 @@ a.contact-card-item:hover .contact-card-value {
 /* Right Card 2: SQL Insights Query (Sleek Glassmorphic Floating Widget) */
 .floating-card-sql {
   top: 56%;
-  right: -24px;
+  right: -80px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-glow);
   padding: 0.65rem 0.95rem;
@@ -2235,31 +2234,31 @@ a.contact-card-item:hover .contact-card-value {
 
 @media (max-width: 1250px) {
   .floating-card-python, .floating-card-sql {
-    right: -18px;
-    transform: scale(0.95);
+    right: -60px;
+    transform: scale(0.92);
     transform-origin: center right;
   }
 }
 
 @media (max-width: 1100px) {
   .floating-card-python, .floating-card-sql {
-    right: -12px;
-    transform: scale(0.9);
+    right: -45px;
+    transform: scale(0.88);
     transform-origin: center right;
   }
 }
 
 @media (max-width: 900px) {
   .floating-card-python {
-    right: -8px;
+    right: -20px;
     top: 14%;
-    transform: scale(0.85);
+    transform: scale(0.82);
     transform-origin: top right;
   }
   .floating-card-sql {
-    right: -8px;
+    right: -20px;
     top: 56%;
-    transform: scale(0.85);
+    transform: scale(0.82);
     transform-origin: top right;
   }
 }
@@ -2575,7 +2574,7 @@ a.contact-card-item:hover .contact-card-value {
 }
 
 .carousel-arrow-btn:active {
-  transform: translateY(0) scale(0.95);
+  transform: translateY(0) scale(0.92);
 }
 
 [data-theme="light"] .carousel-arrow-btn {
