@@ -785,29 +785,22 @@ header.site-header {
    About Section (Story + 4-Quadrant Capability Grid)
    -------------------------------------------------------------------------- */
 .about-grid, .about-split-layout {
-  display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 2.8rem;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 2.2rem;
   margin-top: 1.8rem;
-}
-
-@media (max-width: 960px) {
-  .about-grid, .about-split-layout {
-    grid-template-columns: 1fr;
-    gap: 2.2rem;
-  }
 }
 
 .about-story {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  max-width: 100%;
 }
 
 .about-story p {
-  font-size: 1.06rem;
-  line-height: 1.8;
+  font-size: 1.08rem;
+  line-height: 1.85;
   color: var(--text-secondary);
   margin-bottom: 0;
   text-align: left;
@@ -817,56 +810,19 @@ header.site-header {
   margin-bottom: 0;
 }
 
-.about-impact-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.9rem;
-  margin-top: 0.8rem;
-}
-
-.about-impact-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-glow);
-  border-radius: 14px;
-  padding: 0.95rem 1.05rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  transition: all var(--transition-fast);
-}
-
-.about-impact-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent-blue);
-  box-shadow: 0 8px 20px -4px rgba(56, 189, 248, 0.2);
-}
-
-[data-theme="dark"] .about-impact-card {
-  background: rgba(13, 21, 39, 0.7);
-  border-color: rgba(56, 189, 248, 0.25);
-}
-
-.about-impact-card .impact-val {
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--accent-blue);
-  line-height: 1.2;
-}
-
-.about-impact-card .impact-lbl {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.35;
-  font-weight: 500;
-}
-
 .quadrant-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.15rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
   align-items: stretch;
-  margin-top: 0;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+  .quadrant-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
 }
 
 @media (max-width: 580px) {
